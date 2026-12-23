@@ -13,7 +13,6 @@ class Sale extends Model
         'status',
     ];
 
-    public function sale(){return $this->belongsTo(Sale::class);}
     public function user(){return $this->belongsTo(User::class);}
     public function saleItems(){return $this->hasMany(SaleItem::class);}
 

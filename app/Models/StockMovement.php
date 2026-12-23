@@ -23,5 +23,5 @@ class StockMovement extends Model
     public function product(){return $this->belongsTo(Product::class);}
     public function purchaseItem(){return $this->belongsTo(PurchaseItem::class);}
     public function saleItem(){return $this->belongsTo(SaleItem::class);}
-    public function reversal(){return $this->belongsTo(self::class, 'reversal_of_id');}
+    public function originalMovement(){return $this->belongsTo(self::class, 'reversal_of_id');}
 }
