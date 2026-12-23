@@ -18,9 +18,9 @@ return new class extends Migration
             $table->decimal('stock_quantity', 10,3)->default(0);
             $table->decimal('min_stock_quantity', 10,3)->default(0);
             $table->decimal('sale_price', 10, 2)->default(0);
-            $table->enum('unit', ['pcs', 'kg', 'l', 'm'])->default('pcs');
+            $table->enum('unit', ['pcs', 'kg', 'l'])->default('pcs');
             $table->boolean('is_active')->default(true);
-            $table->string('barcode', 50)->nullable()->unique()->index();
+            $table->string('barcode', 50)->nullable()->unique();
             $table->timestamps();
         });
     }

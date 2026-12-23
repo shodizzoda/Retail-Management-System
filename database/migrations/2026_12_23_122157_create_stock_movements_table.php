@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::create('stock_movements', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained()->nullOnUpdate();
+            $table->foreignId('user_id')->nullable()->constrained()->restrictOnDelete();
             $table->foreignId('product_id')->constrained()->restrictOnDelete();
-            $table->foreignId('purchase_item_id')->nullable()->constrained()->nullOnDelete();
-            $table->foreignId('sale_item_id')->nullable()->constrained()->nullOnDelete();
-            $table->foreignId('reversal_of_id')->nullable()->constrained('stock_movements', 'id')->nullOnDelete();
-            $table->enum('movement_type', ['purchase', 'sale', 'adjustment', 'return']);
+            $table->foreignId('purchase_item_id')->nullable()->constrained()->restrictOnDelete();
+            $table->foreignId('sale_item_id')->nullable()->constrained()->restrictOnDelete();
+            $table->foreignId('reversal_of_id')->nullable()->unique()->constrained('stock_movements', 'id')->restrictOnDelete();
+            $table->enum('movement_type', ['purchase', 'sale', 'adjustment', 'reversal']);
             $table->decimal('quantity_before', 10,3)->default(0);
             $table->decimal('quantity_change', 10,3)->default(0);
             $table->decimal('quantity_after', 10,3)->default(0);
-            $table->text('reason');
+            $table->text('reason')->nullable();
             $table->timestamps();
         });
     }

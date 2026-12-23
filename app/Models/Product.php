@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     protected $fillable = [
-        'categories', 
+        'category_id', 
         'name',
         'stock_quantity',
         'min_stock_quantity',
@@ -16,4 +16,9 @@ class Product extends Model
         'is_active',
         'barcode',
         ];
+
+    public function category(){return $this->belongsTo(Category::class);}
+    public function purchaseItems(){return $this->hasMany(PurchaseItem::class);}
+    public function saleItems(){return $this->hasMany(SaleItem::class);}
+    public function stockMovements(){return $this->hasMany(StockMovement::class);}
 }

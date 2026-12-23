@@ -12,4 +12,7 @@ class SaleItem extends Model
         'unit_price',
         'quantity',
     ];
+    public function product(){return $this->belongsTo(Product::class);}
+    public function sale(){return $this->belongsTo(Sale::class);}
+    public function stockMovements(){return $this->hasMany(StockMovement::class);}
 }

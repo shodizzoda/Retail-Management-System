@@ -18,4 +18,10 @@ class StockMovement extends Model
         'quantity_after',
         'reason',
     ];
+
+    public function user(){return $this->belongsTo(User::class);}
+    public function product(){return $this->belongsTo(Product::class);}
+    public function purchaseItem(){return $this->belongsTo(PurchaseItem::class);}
+    public function saleItem(){return $this->belongsTo(SaleItem::class);}
+    public function reversal(){return $this->belongsTo(self::class, 'reversal_of_id');}
 }

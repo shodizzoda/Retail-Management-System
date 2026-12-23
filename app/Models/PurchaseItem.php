@@ -12,4 +12,9 @@ class PurchaseItem extends Model
         'quantity',
         'purchase_price',
     ];
+
+    public function product(){return $this->belongsTo(Product::class);}
+    public function purchase(){return $this->belongsTo(Purchase::class);}
+    public function stockMovements(){return $this->hasMany(StockMovement::class);}
+
 }
