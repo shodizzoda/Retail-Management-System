@@ -10,7 +10,7 @@ class PurchaseItem extends Model
         'product_id',
         'purchase_id',
         'quantity',
-        'purchase_price',
+        'unit_cost',
     ];
 
     public function product(){return $this->belongsTo(Product::class);}
