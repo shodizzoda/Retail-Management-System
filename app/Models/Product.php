@@ -9,7 +9,6 @@ class Product extends Model
     protected $fillable = [
         'category_id', 
         'name',
-        'stock_quantity',
         'min_stock_quantity',
         'sale_price',
         'unit',

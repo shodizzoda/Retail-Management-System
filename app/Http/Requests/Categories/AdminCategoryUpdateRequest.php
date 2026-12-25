@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 
-class AdminCategoriesUpdateRequest extends FormRequest
+class AdminCategoryUpdateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -29,7 +29,6 @@ class AdminCategoriesUpdateRequest extends FormRequest
             [
                 'required',
                 'string',
-                'min:5',
                 'max:255',
                 Rule::unique('categories', 'name')->ignore($this->route('category'))
             ]

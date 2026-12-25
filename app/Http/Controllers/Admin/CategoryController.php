@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminCategoryStoreRequest;
-use App\Http\Requests\Categories\AdminCategoriesUpdateRequest;
+use App\Http\Requests\Categories\AdminCategoryUpdateRequest;
 use App\Models\Category;
-use Illuminate\Http\Request;
+
 
 class CategoryController extends Controller
 {
@@ -52,7 +52,7 @@ class CategoryController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(AdminCategoriesUpdateRequest $request, Category $category)
+    public function update(AdminCategoryUpdateRequest $request, Category $category)
     {
         $data = $request->validated();
         $category->update($data);

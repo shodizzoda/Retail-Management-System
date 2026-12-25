@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Categories;
 
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -23,7 +23,7 @@ class AdminCategoryStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|min:5|max:255|unique:categories,name'
+            'name' => 'required|string|max:255|unique:categories,name'
         ];
     }
 }
