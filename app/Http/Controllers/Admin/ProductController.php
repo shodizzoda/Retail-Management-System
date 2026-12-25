@@ -35,7 +35,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        $categories = Category::all();
+        $categories = Category::where('is_active', true)->orderBy('name')->get(['id', 'name', 'is_active']);
         return view('admin.products.create', compact('categories'));
     }
 
@@ -63,7 +63,11 @@ class ProductController extends Controller
      */
     public function edit(Product $product)
     {
-        $categories = Category::get(['id', 'name', 'is_active']);
+        $categories = Category::where('is_active', true)
+            ->orWhere('id', $product->category_id)
+            ->orderBy('name')
+            ->get(['id', 'name', 'is_active']);
+            
         return view('admin.products.edit', compact('product', 'categories'));
     }
 

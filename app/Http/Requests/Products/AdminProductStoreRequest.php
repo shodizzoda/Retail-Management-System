@@ -33,7 +33,6 @@ class AdminProductStoreRequest extends FormRequest
             'min_stock_quantity' => ['required', 'numeric', 'min:0', 'decimal:0,3'],
             'sale_price' => ['required', 'numeric', 'gt:0', 'decimal:0,2'],
             'unit' => ['required', Rule::in(['pcs', 'kg', 'l'])],
-            'is_active' => ['boolean'],
             'barcode' => ['nullable', 'string', 'max:50', 'unique:products,barcode'],
 
         ];
