@@ -8,5 +8,12 @@ class Supplier extends Model
 {
     protected $fillable = ['name', 'contacts', 'is_active',];
 
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
+
     public function purchases(){return $this->hasMany(Purchase::class);}
 }
